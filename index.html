@@ -1,0 +1,2897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Professional Portfolio of Joswin C D, Cloud System Administrator specializing in Infrastructure, Networking, and Security.">
+  <title>Joswin C D — Cloud System Administrator</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600;700&family=Oxanium:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    /* General Design Tokens & Custom Properties */
+    :root {
+      --bg-void: #030712;
+      --bg-deep: #080c14;
+      --bg-surface: #0f172a;
+      --bg-elevated: #1e293b;
+      --bg-glass: rgba(15, 23, 42, 0.6);
+      --border-glass: rgba(255, 255, 255, 0.05);
+      
+      --accent-green: #10b981;
+      --accent-green-glow: rgba(16, 185, 129, 0.2);
+      --accent-cyan: #06b6d4;
+      --accent-cyan-glow: rgba(6, 182, 212, 0.2);
+      --accent-amber: #f59e0b;
+      --accent-amber-glow: rgba(245, 158, 11, 0.25);
+      
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      
+      --font-primary: 'Plus Jakarta Sans', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --font-display: 'Oxanium', sans-serif;
+      
+      --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      --cursor-size: 20px;
+    }
+
+    /* Reset & Base Styles */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scrollbar-width: thin;
+      scrollbar-color: var(--accent-cyan) var(--bg-void);
+    }
+
+    body {
+      background-color: var(--bg-void);
+      color: var(--text-primary);
+      font-family: var(--font-primary);
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+      position: relative;
+      min-height: 100vh;
+    }
+
+    /* Scrollbar styling */
+    body::-webkit-scrollbar {
+      width: 6px;
+    }
+    body::-webkit-scrollbar-track {
+      background: var(--bg-void);
+    }
+    body::-webkit-scrollbar-thumb {
+      background: var(--bg-elevated);
+      border-radius: 3px;
+      transition: var(--transition-smooth);
+    }
+    body::-webkit-scrollbar-thumb:hover {
+      background: var(--accent-cyan);
+    }
+
+    /* Custom Cursor */
+    .custom-cursor {
+      width: var(--cursor-size);
+      height: var(--cursor-size);
+      border: 1px solid var(--accent-cyan);
+      border-radius: 50%;
+      position: fixed;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 10000;
+      transition: width 0.2s, height 0.2s, background-color 0.2s;
+      mix-blend-mode: difference;
+    }
+
+    .custom-cursor-dot {
+      width: 4px;
+      height: 4px;
+      background-color: var(--accent-cyan);
+      border-radius: 50%;
+      position: fixed;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 10001;
+    }
+
+    body:active .custom-cursor {
+      width: 30px;
+      height: 30px;
+      background-color: rgba(6, 182, 212, 0.1);
+      border-color: var(--accent-green);
+    }
+
+    /* Particles Canvas */
+    #particle-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.45;
+    }
+
+    /* Scanlines overlay */
+    .scanlines {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(
+        rgba(18, 16, 16, 0) 50%, 
+        rgba(0, 0, 0, 0.25) 50%
+      ), linear-gradient(
+        90deg, 
+        rgba(255, 0, 0, 0.03), 
+        rgba(0, 255, 0, 0.01), 
+        rgba(0, 0, 255, 0.03)
+      );
+      background-size: 100% 4px, 6px 100%;
+      z-index: 9999;
+      pointer-events: none;
+      opacity: 0.35;
+    }
+
+    /* Layout Utilities */
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .section {
+      padding: 6.5rem 0;
+      position: relative;
+    }
+
+    .grid-2-col {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 3.5rem;
+      align-items: center;
+    }
+
+    /* Typography & Headers */
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .section-heading {
+      margin-bottom: 4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .section-tag {
+      font-family: var(--font-mono);
+      color: var(--accent-cyan);
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .section-title {
+      font-size: 2.25rem;
+      color: var(--text-primary);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .section-line {
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent-cyan), var(--accent-green));
+      margin-top: 0.75rem;
+      border-radius: 1.5px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.85rem 1.8rem;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-decoration: none;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background-color: var(--accent-cyan);
+      color: var(--bg-void);
+      box-shadow: 0 4px 14px var(--accent-cyan-glow);
+    }
+
+    .btn-primary:hover {
+      background-color: transparent;
+      color: var(--accent-cyan);
+      border-color: var(--accent-cyan);
+      box-shadow: 0 4px 20px rgba(6, 182, 212, 0.4);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--text-primary);
+      border-color: var(--border-glass);
+    }
+
+    .btn-secondary:hover {
+      background-color: rgba(255, 255, 255, 0.05);
+      border-color: var(--text-muted);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--accent-cyan);
+      border: 1px solid var(--accent-cyan);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--accent-cyan-glow);
+      box-shadow: 0 0 15px var(--accent-cyan-glow);
+      transform: translateY(-2px);
+    }
+
+    .btn-arrow {
+      width: 16px;
+      height: 16px;
+      transition: transform 0.2s;
+    }
+
+    .btn-outline:hover .btn-arrow {
+      transform: translateX(4px);
+    }
+
+    /* Header & Navigation styling */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 80px;
+      z-index: 1000;
+      background-color: rgba(3, 7, 18, 0.75);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-glass);
+      transition: var(--transition-smooth);
+    }
+
+    header.scrolled {
+      height: 65px;
+      background-color: rgba(3, 7, 18, 0.9);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .header-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    .logo {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--text-primary);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .logo-accent {
+      color: var(--accent-cyan);
+    }
+
+    nav ul {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-link {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: var(--transition-smooth);
+      position: relative;
+      padding: 0.5rem 0;
+    }
+
+    .nav-link:hover, .nav-link.active {
+      color: var(--accent-cyan);
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background-color: var(--accent-cyan);
+      transition: var(--transition-smooth);
+    }
+
+    .nav-link:hover::after, .nav-link.active::after {
+      width: 100%;
+    }
+
+    .nav-meta {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .status-indicator {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background-color: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-glass);
+      padding: 0.4rem 0.8rem;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      background-color: var(--accent-green);
+      border-radius: 50%;
+      display: inline-block;
+      box-shadow: 0 0 8px var(--accent-green);
+      animation: pulse 2s infinite;
+    }
+
+    .status-text {
+      color: var(--text-secondary);
+    }
+
+    .btn-cta {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      letter-spacing: 0.05em;
+      color: var(--bg-void);
+      background-color: var(--accent-cyan);
+      text-decoration: none;
+      padding: 0.5rem 1.2rem;
+      border-radius: 4px;
+      transition: var(--transition-smooth);
+    }
+
+    .btn-cta:hover {
+      background-color: transparent;
+      color: var(--accent-cyan);
+      box-shadow: 0 0 10px var(--accent-cyan-glow);
+      outline: 1px solid var(--accent-cyan);
+    }
+
+    /* Mobile Menu controls */
+    .mobile-nav-toggle {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0.5rem;
+      z-index: 1001;
+    }
+
+    .hamburger {
+      display: block;
+      width: 20px;
+      height: 2px;
+      background-color: var(--text-primary);
+      position: relative;
+      transition: var(--transition-smooth);
+    }
+
+    .hamburger::before, .hamburger::after {
+      content: '';
+      display: block;
+      width: 20px;
+      height: 2px;
+      background-color: var(--text-primary);
+      position: absolute;
+      left: 0;
+      transition: var(--transition-smooth);
+    }
+
+    .hamburger::before { top: -6px; }
+    .hamburger::after { bottom: -6px; }
+
+    .mobile-nav-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background-color: var(--bg-void);
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: var(--transition-smooth);
+    }
+
+    .mobile-nav-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .mobile-nav ul {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .mobile-link {
+      font-family: var(--font-mono);
+      font-size: 1.5rem;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: var(--transition-smooth);
+    }
+
+    .mobile-link:hover {
+      color: var(--accent-cyan);
+      letter-spacing: 0.1em;
+    }
+
+    /* HERO SECTION */
+    .hero-section {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 100px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-grid-layout {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .badge-glow {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      color: var(--accent-cyan);
+      background-color: var(--accent-cyan-glow);
+      padding: 0.4rem 1rem;
+      border-radius: 4px;
+      border: 1px solid rgba(6, 182, 212, 0.3);
+      margin-bottom: 1.5rem;
+      box-shadow: 0 0 15px rgba(6, 182, 212, 0.1);
+    }
+
+    .hero-title {
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+    }
+
+    .greeting {
+      display: block;
+      font-size: 1.5rem;
+      font-family: var(--font-primary);
+      font-weight: 400;
+      color: var(--text-secondary);
+      margin-bottom: 0.5rem;
+    }
+
+    .name-gradient {
+      display: block;
+      background: linear-gradient(135deg, var(--text-primary) 30%, var(--accent-cyan) 70%, var(--accent-green));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-subtitle {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      max-width: 540px;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1.25rem;
+      margin-bottom: 4rem;
+      flex-wrap: wrap;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 3rem;
+      border-top: 1px solid var(--border-glass);
+      padding-top: 2rem;
+    }
+
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .stat-number {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Interactive Terminal styling */
+    .hero-console-container {
+      width: 100%;
+    }
+
+    .console-window {
+      background-color: var(--bg-glass);
+      border: 1px solid var(--border-glass);
+      border-radius: 8px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+      overflow: hidden;
+      backdrop-filter: blur(8px);
+    }
+
+    .console-header {
+      background-color: rgba(15, 23, 42, 0.9);
+      padding: 0.75rem 1rem;
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid var(--border-glass);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      position: relative;
+    }
+
+    .console-dots {
+      display: flex;
+      gap: 0.4rem;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+    .dot.red { background-color: #ef4444; }
+    .dot.yellow { background-color: #f59e0b; }
+    .dot.green { background-color: #10b981; }
+
+    .console-title {
+      margin-left: auto;
+      margin-right: auto;
+      color: var(--text-muted);
+    }
+
+    .console-status {
+      position: absolute;
+      right: 1rem;
+      color: var(--accent-green);
+      font-weight: 600;
+    }
+
+    .console-body {
+      padding: 1.25rem;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      height: 320px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .console-line {
+      color: var(--text-secondary);
+      word-break: break-all;
+    }
+
+    .text-muted { color: var(--text-muted); }
+    .text-success { color: var(--accent-green); }
+    .text-cyan { color: var(--accent-cyan); }
+    .text-amber { color: var(--accent-amber); }
+
+    .prompt {
+      color: var(--accent-cyan);
+      margin-right: 0.5rem;
+    }
+
+    .typed-command {
+      color: var(--text-primary);
+    }
+
+    #terminal-input {
+      background: none;
+      border: none;
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      outline: none;
+      width: calc(100% - 145px);
+      caret-color: transparent;
+    }
+
+    .terminal-cursor {
+      display: inline-block;
+      width: 8px;
+      height: 14px;
+      background-color: var(--accent-green);
+      vertical-align: middle;
+      animation: blink 1s step-end infinite;
+    }
+
+    .neofetch-output {
+      display: flex;
+      gap: 1.5rem;
+      margin: 0.75rem 0;
+      flex-wrap: wrap;
+    }
+
+    .ascii-art {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--accent-cyan);
+      line-height: 1.1;
+    }
+
+    .neofetch-info {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .info-row {
+      font-family: var(--font-mono);
+    }
+
+    .info-key {
+      color: var(--accent-green);
+      font-weight: 500;
+    }
+
+    /* PROJECTS SECTION */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 2rem;
+    }
+
+    .project-card {
+      border-radius: 8px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.02) 0%, rgba(255,255,255,0) 100%);
+      border: 1px solid var(--border-glass);
+      padding: 1px; /* for gradient border effect */
+      overflow: hidden;
+      transition: var(--transition-smooth);
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(6, 182, 212, 0.25);
+      box-shadow: 0 10px 30px rgba(6, 182, 212, 0.08);
+    }
+
+    .project-glass {
+      background-color: rgba(15, 23, 42, 0.4);
+      padding: 2rem;
+      border-radius: 7px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      backdrop-filter: blur(8px);
+    }
+
+    .project-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .project-icon-box {
+      width: 45px;
+      height: 45px;
+      border-radius: 6px;
+      background-color: var(--accent-cyan-glow);
+      border: 1px solid rgba(6, 182, 212, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .project-icon {
+      width: 22px;
+      height: 22px;
+      color: var(--accent-cyan);
+    }
+
+    .project-links {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .project-link-icon {
+      color: var(--text-secondary);
+      transition: var(--transition-smooth);
+    }
+
+    .project-link-icon:hover {
+      color: var(--accent-cyan);
+      transform: scale(1.1);
+    }
+
+    .project-content {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      flex-grow: 1;
+    }
+
+    .project-card-title {
+      font-size: 1.35rem;
+      color: var(--text-primary);
+    }
+
+    .project-card-desc {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    /* Simulated Network visualizers */
+    .live-visualizer-container {
+      background-color: rgba(3, 7, 18, 0.5);
+      border: 1px solid var(--border-glass);
+      border-radius: 4px;
+      padding: 0.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      margin: 0.75rem 0;
+    }
+
+    .visualizer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .visualizer-pulse {
+      width: 6px;
+      height: 6px;
+      background-color: var(--accent-green);
+      border-radius: 50%;
+      box-shadow: 0 0 6px var(--accent-green);
+      animation: pulse 1.5s infinite;
+    }
+
+    .latency-indicator {
+      color: var(--accent-green);
+      font-weight: 600;
+    }
+
+    .project-canvas {
+      width: 100%;
+      height: 80px;
+      background-color: #040814;
+      border-radius: 2px;
+      border: 1px solid rgba(255, 255, 255, 0.02);
+    }
+
+    .remotelink-visualizer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 80px;
+      background-color: #040814;
+      border-radius: 2px;
+      padding: 0 1.5rem;
+      border: 1px solid rgba(255, 255, 255, 0.02);
+    }
+
+    .remote-node {
+      font-size: 0.7rem;
+      padding: 0.4rem 0.6rem;
+      border-radius: 4px;
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-glass);
+      color: var(--text-secondary);
+    }
+
+    .remote-node.local {
+      border-left: 2px solid var(--accent-cyan);
+    }
+
+    .remote-node.remote {
+      border-left: 2px solid var(--accent-green);
+    }
+
+    .remote-connector {
+      flex-grow: 1;
+      margin: 0 1rem;
+      position: relative;
+      height: 2px;
+    }
+
+    .connector-line {
+      width: 100%;
+      height: 100%;
+      background-color: rgba(255, 255, 255, 0.05);
+    }
+
+    .connector-packet {
+      width: 6px;
+      height: 6px;
+      background-color: var(--accent-green);
+      border-radius: 50%;
+      position: absolute;
+      top: -2px;
+      left: 0;
+      box-shadow: 0 0 6px var(--accent-green);
+      animation: send-packet 2s infinite linear;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: auto;
+    }
+
+    .project-tags span {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--accent-cyan);
+      background-color: var(--accent-cyan-glow);
+      padding: 0.25rem 0.6rem;
+      border-radius: 4px;
+      border: 1px solid rgba(6, 182, 212, 0.15);
+    }
+
+    /* MICROSOFT CERTIFICATION HIGHLIGHT */
+    .cert-highlight-section {
+      background-color: rgba(15, 23, 42, 0.2);
+      border-top: 1px solid var(--border-glass);
+      border-bottom: 1px solid var(--border-glass);
+    }
+
+    .badge-showcase {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .badge-glow-container {
+      position: relative;
+      width: 180px;
+      height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ms-badge-hexagon {
+      width: 120px;
+      height: 138px;
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      position: relative;
+      clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+      border: 2px solid var(--accent-amber);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Simulated border since clip path cuts borders */
+    .ms-badge-hexagon::before {
+      content: '';
+      position: absolute;
+      inset: 2px;
+      background: #020617;
+      clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+      z-index: -1;
+    }
+
+    .ms-badge-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .ms-badge-icon {
+      width: 48px;
+      height: 48px;
+      color: var(--accent-amber);
+      filter: drop-shadow(0 0 8px var(--accent-amber-glow));
+    }
+
+    .glowing-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 2px dashed rgba(245, 158, 11, 0.2);
+      animation: rotate 20s linear infinite;
+      z-index: 1;
+    }
+
+    .glowing-ring::before {
+      content: '';
+      position: absolute;
+      top: -5px;
+      left: 50%;
+      width: 10px;
+      height: 10px;
+      background-color: var(--accent-amber);
+      border-radius: 50%;
+      box-shadow: 0 0 15px var(--accent-amber);
+    }
+
+    .badge-text-content {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .meta-tag {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--accent-amber);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .badge-title {
+      font-size: 1.25rem;
+      color: var(--text-secondary);
+    }
+
+    .badge-cert-name {
+      font-size: 2.25rem;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    .badge-desc {
+      color: var(--text-secondary);
+      max-width: 580px;
+      margin-bottom: 1rem;
+    }
+
+    .badge-actions {
+      display: flex;
+      gap: 1rem;
+    }
+
+    /* WORK EXPERIENCE TIMELINE */
+    .timeline {
+      position: relative;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 20px;
+      width: 2px;
+      background-color: var(--border-glass);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 3.5rem;
+      padding-left: 50px;
+    }
+
+    .timeline-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .timeline-marker {
+      position: absolute;
+      left: 10px;
+      top: 5px;
+      z-index: 2;
+    }
+
+    .marker-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background-color: var(--bg-void);
+      border: 3px solid var(--accent-cyan);
+      transition: var(--transition-smooth);
+    }
+
+    .timeline-item:hover .marker-dot {
+      border-color: var(--accent-green);
+      transform: scale(1.2);
+    }
+
+    .marker-glow {
+      position: absolute;
+      top: -4px;
+      left: -4px;
+      width: 30px;
+      height: 30px;
+      background-color: var(--accent-cyan-glow);
+      border-radius: 50%;
+      opacity: 0;
+      transition: var(--transition-smooth);
+    }
+
+    .timeline-item:hover .marker-glow {
+      opacity: 1;
+    }
+
+    .timeline-content {
+      background-color: var(--bg-glass);
+      border: 1px solid var(--border-glass);
+      padding: 2rem;
+      border-radius: 6px;
+      transition: var(--transition-smooth);
+      backdrop-filter: blur(8px);
+    }
+
+    .timeline-item:hover .timeline-content {
+      border-color: rgba(16, 185, 129, 0.2);
+      transform: translateX(5px);
+    }
+
+    .timeline-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .role-title {
+      font-size: 1.35rem;
+      color: var(--text-primary);
+    }
+
+    .company-name {
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      color: var(--accent-cyan);
+      font-weight: 500;
+    }
+
+    .duration {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .location-tag {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 1.25rem;
+    }
+
+    .task-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .task-list li {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      position: relative;
+      padding-left: 1.5rem;
+    }
+
+    .task-list li::before {
+      content: '>';
+      position: absolute;
+      left: 0;
+      color: var(--accent-green);
+      font-family: var(--font-mono);
+      font-weight: 600;
+    }
+
+    /* TECHNICAL SKILLS SECTION */
+    .skills-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+
+    .skills-category-card {
+      background-color: var(--bg-glass);
+      border: 1px solid var(--border-glass);
+      padding: 2.25rem;
+      border-radius: 6px;
+      backdrop-filter: blur(8px);
+    }
+
+    .cat-title {
+      font-size: 1.25rem;
+      color: var(--text-primary);
+      margin-bottom: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .cat-icon {
+      width: 20px;
+      height: 20px;
+      color: var(--accent-cyan);
+    }
+
+    .skill-meter-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .skill-meter-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .skill-meter-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+    }
+
+    .meter-name {
+      color: var(--text-secondary);
+    }
+
+    .meter-val {
+      font-family: var(--font-mono);
+      color: var(--accent-cyan);
+    }
+
+    .meter-bar-bg {
+      width: 100%;
+      height: 6px;
+      background-color: var(--bg-elevated);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .meter-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-cyan), var(--accent-green));
+      border-radius: 3px;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 1.5s cubic-bezier(0.1, 1, 0.1, 1);
+    }
+
+    .skills-tags-container {
+      background-color: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border-glass);
+      border-radius: 6px;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    .tags-section-title {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 1.5rem;
+    }
+
+    .skills-tags-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      justify-content: center;
+    }
+
+    .skills-tags-list span {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-glass);
+      padding: 0.4rem 1rem;
+      border-radius: 4px;
+      transition: var(--transition-smooth);
+    }
+
+    .skills-tags-list span:hover {
+      border-color: var(--accent-cyan);
+      color: var(--accent-cyan);
+      background-color: var(--accent-cyan-glow);
+      transform: translateY(-2px);
+    }
+
+    /* OTHER CERTIFICATIONS SECTION */
+    .certs-grid-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    .cert-item-card {
+      display: flex;
+      gap: 1.5rem;
+      background-color: var(--bg-glass);
+      border: 1px solid var(--border-glass);
+      padding: 2rem;
+      border-radius: 6px;
+      backdrop-filter: blur(8px);
+      transition: var(--transition-smooth);
+    }
+
+    .cert-item-card:hover {
+      border-color: rgba(6, 182, 212, 0.2);
+      transform: translateY(-3px);
+    }
+
+    .cert-badge {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background-color: var(--accent-cyan-glow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .cert-icon-svg {
+      width: 24px;
+      height: 24px;
+      color: var(--accent-cyan);
+    }
+
+    .cert-info {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .cert-authority {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .cert-display-name {
+      font-size: 1.35rem;
+      color: var(--text-primary);
+    }
+
+    .cert-description {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.4;
+      margin-bottom: 0.5rem;
+    }
+
+    .cert-footer {
+      margin-top: auto;
+    }
+
+    .cert-timeline {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--accent-green);
+    }
+
+    .cert-verify-link {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--accent-cyan);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      margin-top: 0.5rem;
+      transition: var(--transition-smooth);
+    }
+
+    .cert-verify-link:hover {
+      color: var(--accent-green);
+      text-shadow: 0 0 8px var(--accent-green-glow);
+    }
+
+    .cert-verify-link svg {
+      width: 12px;
+      height: 12px;
+      transition: transform 0.2s;
+    }
+
+    .cert-verify-link:hover svg {
+      transform: translateX(2px);
+    }
+
+    /* EDUCATION SECTION */
+    .education-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .edu-item-card {
+      background-color: var(--bg-glass);
+      border: 1px solid var(--border-glass);
+      padding: 2rem;
+      border-radius: 6px;
+      backdrop-filter: blur(8px);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      transition: var(--transition-smooth);
+    }
+
+    .edu-item-card:hover {
+      border-color: rgba(6, 182, 212, 0.25);
+      transform: translateY(-4px);
+    }
+
+    .edu-icon {
+      width: 40px;
+      height: 40px;
+      color: var(--accent-cyan);
+      margin-bottom: 0.5rem;
+    }
+
+    .edu-period {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .edu-title {
+      font-size: 1.15rem;
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+
+    .edu-school {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    /* CONTACT SECTION */
+    .contact-grid-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 3.5rem;
+    }
+
+    .contact-pitch {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      margin-bottom: 2.5rem;
+    }
+
+    .contact-links-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .contact-link-item {
+      display: flex;
+      gap: 1.25rem;
+      align-items: center;
+    }
+
+    .contact-icon-wrapper {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-glass);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      transition: var(--transition-smooth);
+    }
+
+    .contact-link-item:hover .contact-icon-wrapper {
+      color: var(--accent-cyan);
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 10px var(--accent-cyan-glow);
+    }
+
+    .contact-link-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .contact-label {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .contact-val {
+      font-size: 1rem;
+      color: var(--text-primary);
+      text-decoration: none;
+      font-weight: 500;
+      transition: var(--transition-smooth);
+    }
+
+    .contact-link-item:hover .contact-val {
+      color: var(--accent-cyan);
+    }
+
+    /* Contact Form Card styling */
+    .contact-form-container {
+      width: 100%;
+    }
+
+    .contact-form {
+      background-color: var(--bg-glass);
+      border: 1px solid var(--border-glass);
+      padding: 2.5rem;
+      border-radius: 8px;
+      backdrop-filter: blur(8px);
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .form-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border-glass);
+      padding-bottom: 1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .form-title {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent-cyan);
+      letter-spacing: 0.05em;
+    }
+
+    .form-sec {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .form-group label {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .form-group input, .form-group textarea {
+      background-color: rgba(3, 7, 18, 0.4);
+      border: 1px solid var(--border-glass);
+      padding: 0.85rem 1rem;
+      border-radius: 4px;
+      color: var(--text-primary);
+      font-family: var(--font-primary);
+      font-size: 0.95rem;
+      outline: none;
+      transition: var(--transition-smooth);
+    }
+
+    .form-group input:focus, .form-group textarea:focus {
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 10px var(--accent-cyan-glow);
+    }
+
+    .btn-block {
+      width: 100%;
+      justify-content: center;
+    }
+
+    .form-feedback {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      text-align: center;
+      min-height: 20px;
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border-glass);
+      padding: 2.5rem 0;
+      background-color: rgba(3, 7, 18, 0.85);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .copyright {
+      color: var(--text-muted);
+    }
+
+    .footer-meta {
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* Animations */
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(0.9); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4); }
+      70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+      100% { transform: scale(0.9); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+
+    @keyframes rotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes send-packet {
+      0% { left: 0%; opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { left: 100%; opacity: 0; }
+    }
+
+    /* Media Queries (Responsive Design) */
+    @media (max-width: 1024px) {
+      .hero-grid-layout {
+        grid-template-columns: 1fr;
+        gap: 4rem;
+      }
+      
+      .hero-content {
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .hero-subtitle {
+        margin-left: auto;
+        margin-right: auto;
+      }
+      
+      .hero-actions {
+        justify-content: center;
+      }
+      
+      .hero-stats {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .grid-2-col, .contact-grid-layout {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      header nav {
+        display: none;
+      }
+      
+      .mobile-nav-toggle {
+        display: block;
+      }
+      
+      .skills-wrapper {
+        grid-template-columns: 1fr;
+      }
+      
+      .certs-grid-layout {
+        grid-template-columns: 1fr;
+      }
+      
+      .timeline::before {
+        left: 10px;
+      }
+      
+      .timeline-item {
+        padding-left: 35px;
+      }
+      
+      .timeline-marker {
+        left: 0;
+      }
+      
+      .footer-content {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body class="loading">
+  <!-- Custom Cursor -->
+  <div class="custom-cursor"></div>
+  <div class="custom-cursor-dot"></div>
+
+  <!-- Ambient Background Particles Canvas -->
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- Scanline & Noise Effect overlay -->
+  <div class="scanlines"></div>
+
+  <!-- Header / Navigation -->
+  <header>
+    <div class="header-container">
+      <a href="#" class="logo">
+        <span class="logo-accent">&lt;</span>JOSWIN<span class="logo-accent">_CD /&gt;</span>
+      </a>
+      
+      <nav>
+        <ul>
+          <li><a href="#about" class="nav-link active">About</a></li>
+          <li><a href="#projects" class="nav-link">Projects</a></li>
+          <li><a href="#experience" class="nav-link">Experience</a></li>
+          <li><a href="#skills" class="nav-link">Skills</a></li>
+          <li><a href="#certs" class="nav-link">Certifications</a></li>
+          <li><a href="#education" class="nav-link">Education</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-meta">
+        <div class="status-indicator">
+          <span class="status-dot"></span>
+          <span class="status-text">Ping: <span id="ping-time">--</span>ms</span>
+        </div>
+        <a href="#contact" class="btn-cta">Connect</a>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button class="mobile-nav-toggle" aria-label="Toggle navigation">
+        <span class="hamburger"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Nav Overlay -->
+  <div class="mobile-nav-overlay">
+    <nav class="mobile-nav">
+      <ul>
+        <li><a href="#about" class="mobile-link">// About</a></li>
+        <li><a href="#projects" class="mobile-link">// Projects</a></li>
+        <li><a href="#experience" class="mobile-link">// Experience</a></li>
+        <li><a href="#skills" class="mobile-link">// Skills</a></li>
+        <li><a href="#certs" class="mobile-link">// Certifications</a></li>
+        <li><a href="#education" class="mobile-link">// Education</a></li>
+        <li><a href="#contact" class="mobile-link">// Connect</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section id="about" class="hero-section">
+      <div class="container hero-grid-layout">
+        <div class="hero-content">
+          <div class="badge-glow">CLOUD SYSTEM ADMINISTRATOR</div>
+          <h1 class="hero-title">
+            <span class="greeting">Hi, I'm</span>
+            <span class="name-gradient">Joswin C D</span>
+          </h1>
+          <p class="hero-subtitle">
+            Designing secure IT infrastructure, configuring resilient networks, and managing high-availability cloud environments. 
+          </p>
+          
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-primary">
+              <span class="btn-text">Establish Connection</span>
+              <span class="btn-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+              </span>
+            </a>
+            <a href="#projects" class="btn btn-secondary">
+              <span class="btn-text">View Deployments</span>
+            </a>
+          </div>
+
+          <!-- Mini Stats Grid -->
+          <div class="hero-stats">
+            <div class="stat-item">
+              <span class="stat-number">CCNA</span>
+              <span class="stat-label">Networking Core</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number">RHCE</span>
+              <span class="stat-label">Linux Enterprise</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number">A+</span>
+              <span class="stat-label">System Hardware</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Terminal Console -->
+        <div class="hero-console-container">
+          <div class="console-window">
+            <div class="console-header">
+              <div class="console-dots">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+              </div>
+              <span class="console-title">root@joswin-node:~</span>
+              <span class="console-status">SSH: ACTIVE</span>
+            </div>
+            <div class="console-body" id="console-output">
+              <div class="console-line text-muted">Initializing secure connection to portfolio Node...</div>
+              <div class="console-line text-muted">Connection established. Loading profile data...</div>
+              <div class="console-line text-success">SUCCESS: Node online. Type 'help' for available commands.</div>
+              <div class="console-line"><br></div>
+              <div class="console-line">
+                <span class="prompt">guest@joswin-node:~$</span> <span class="typed-command">neofetch</span>
+              </div>
+              <div class="neofetch-output">
+                <pre class="ascii-art">
+   _   ___  _____      _____ _  _ 
+  | | / _ \/ __\ \    / /_ _| \| |
+_ | || (_) \__ \\ \/\/ / | || .` |
+\___/ \___/|___/ \_/\_/ |___|_|\_|
+                </pre>
+                <div class="neofetch-info">
+                  <div class="info-row"><span class="info-key">OS</span>: Enterprise Linux / Cloud OS</div>
+                  <div class="info-row"><span class="info-key">Host</span>: joswincd.dev</div>
+                  <div class="info-row"><span class="info-key">Kernel</span>: Custom-JS-Engine-v1.0</div>
+                  <div class="info-row"><span class="info-key">Uptime</span>: 22 years (Est. 2003)</div>
+                  <div class="info-row"><span class="info-key">Shell</span>: bash (interactive)</div>
+                  <div class="info-row"><span class="info-key">Role</span>: Cloud SysAdmin & Net Engineer</div>
+                  <div class="info-row"><span class="info-key">Location</span>: Kerala, India</div>
+                  <div class="info-row"><span class="info-key">Contact</span>: joswincd2003@gmail.com</div>
+                </div>
+              </div>
+              <div class="console-line" id="interactive-prompt-line">
+                <span class="prompt">guest@joswin-node:~$</span><input type="text" id="terminal-input" autofocus autocomplete="off" spellcheck="false"><span class="terminal-cursor"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED PROJECTS SECTION -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-tag">// Deployments & Architectures</div>
+          <h2 class="section-title">Featured Projects</h2>
+          <div class="section-line"></div>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project 1: NetWatch Network Monitor -->
+          <div class="project-card" data-tilt>
+            <div class="project-glass">
+              <div class="project-header">
+                <div class="project-icon-box">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="project-icon">
+                    <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
+                    <rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
+                    <line x1="6" y1="6" x2="6.01" y2="6"></line>
+                    <line x1="6" y1="18" x2="6.01" y2="18"></line>
+                  </svg>
+                </div>
+                <div class="project-links">
+                  <a href="https://github.com/Joswin2003/netwatch" target="_blank" class="project-link-icon" aria-label="GitHub Repo">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                  </a>
+                </div>
+              </div>
+
+              <div class="project-content">
+                <h3 class="project-card-title">NetWatch Network Monitor</h3>
+                <p class="project-card-desc">
+                  An advanced network scanning and real-time dashboard solution designed to monitor enterprise infrastructure metrics and network latency with low overhead.
+                </p>
+                
+                <!-- Live Network Graph Simulation -->
+                <div class="live-visualizer-container">
+                  <div class="visualizer-header">
+                    <span>LIVE SCANNER SIMULATOR</span>
+                    <span class="visualizer-pulse"></span>
+                  </div>
+                  <canvas class="project-canvas" id="netwatch-canvas"></canvas>
+                </div>
+
+                <div class="project-tags">
+                  <span>WebSockets</span>
+                  <span>Node.js</span>
+                  <span>Network Scans</span>
+                  <span>Charts.js</span>
+                  <span>System Metrics</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 2: RemoteLink Cross-Platform Desktop -->
+          <div class="project-card" data-tilt>
+            <div class="project-glass">
+              <div class="project-header">
+                <div class="project-icon-box">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="project-icon">
+                    <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                    <line x1="8" y1="21" x2="16" y2="21"></line>
+                    <line x1="12" y1="17" x2="12" y2="21"></line>
+                  </svg>
+                </div>
+                <div class="project-links">
+                  <a href="https://github.com/Joswin2003/remotelink" target="_blank" class="project-link-icon" aria-label="GitHub Repo">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                  </a>
+                </div>
+              </div>
+
+              <div class="project-content">
+                <h3 class="project-card-title">RemoteLink Remote Desktop</h3>
+                <p class="project-card-desc">
+                  A high-efficiency, cross-platform remote desktop tool enabling low-latency screen streaming, secure remote input injection, and automated file transfers.
+                </p>
+
+                <!-- Remote Connection Simulation -->
+                <div class="live-visualizer-container">
+                  <div class="visualizer-header">
+                    <span>HOST PING SIMULATOR</span>
+                    <span class="latency-indicator" id="remotelink-latency">Active: 15ms</span>
+                  </div>
+                  <div class="remotelink-visualizer">
+                    <div class="remote-node local">Local Node</div>
+                    <div class="remote-connector">
+                      <div class="connector-line"></div>
+                      <div class="connector-packet"></div>
+                    </div>
+                    <div class="remote-node remote">Remote Host</div>
+                  </div>
+                </div>
+
+                <div class="project-tags">
+                  <span>C++</span>
+                  <span>WebRTC</span>
+                  <span>Input Injection</span>
+                  <span>Cross-Platform</span>
+                  <span>TCP/UDP</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MICROSOFT LEARN & CREDENTIALS SECTION -->
+    <section id="certs-badge-section" class="section cert-highlight-section">
+      <div class="container">
+        <div class="grid-2-col">
+          <div class="badge-showcase">
+            <div class="badge-glow-container">
+              <div class="ms-badge-hexagon">
+                <div class="ms-badge-inner">
+                  <svg class="ms-badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
+                  </svg>
+                </div>
+              </div>
+              <div class="glowing-ring"></div>
+            </div>
+          </div>
+          
+          <div class="badge-text-content">
+            <div class="meta-tag">Verified Achievement</div>
+            <h3 class="badge-title">Microsoft Learn Credential</h3>
+            <h4 class="badge-cert-name">Describe Cloud Computing</h4>
+            <p class="badge-desc">
+              Officially recognized and verified by Microsoft for demonstrated foundation knowledge of core cloud concepts, architecture model classifications, cloud service models (IaaS, PaaS, SaaS), and infrastructure security practices.
+            </p>
+            <div class="badge-actions">
+              <a href="https://learn.microsoft.com/en-us/users/JoswinCd-8714/achievements/H2A66YX8" target="_blank" class="btn btn-outline">
+                Verify Credential
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-arrow"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORK EXPERIENCE SECTION -->
+    <section id="experience" class="section">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-tag">// Professional Milestones</div>
+          <h2 class="section-title">Work Experience</h2>
+          <div class="section-line"></div>
+        </div>
+
+        <div class="timeline">
+          <!-- Experience Item 1 -->
+          <div class="timeline-item">
+            <div class="timeline-marker">
+              <div class="marker-dot"></div>
+              <div class="marker-glow"></div>
+            </div>
+            <div class="timeline-content">
+              <div class="timeline-header">
+                <h3 class="role-title">IT Trainee</h3>
+                <span class="company-name">Sitaram Ayurveda Pvt Ltd</span>
+                <span class="duration">April 2024 – July 2025</span>
+              </div>
+              <div class="location-tag">Nedupuzha, Thrissur</div>
+              <ul class="task-list">
+                <li>Managed day-to-day IT operations including OS configuration and user account administration.</li>
+                <li>Configured and maintained local network infrastructure (switches, routers, firewalls, and access points).</li>
+                <li>Set up and maintained enterprise email services across Zoho, Gmail, and Microsoft 365 platforms.</li>
+                <li>Deployed and managed Windows Server environments and VMware virtual machines.</li>
+                <li>Handled camera system configuration, network video recorders (NVR), and security monitoring infrastructure.</li>
+                <li>Implemented security policies, antivirus management, backup routines, and patch scheduling.</li>
+                <li>Provided critical technical support, translating complex system issues into actionable items for stakeholders.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Experience Item 2 -->
+          <div class="timeline-item">
+            <div class="timeline-marker">
+              <div class="marker-dot"></div>
+              <div class="marker-glow"></div>
+            </div>
+            <div class="timeline-content">
+              <div class="timeline-header">
+                <h3 class="role-title">Windows Server Internship</h3>
+                <span class="company-name">Synefo Solutions</span>
+                <span class="duration">March 2024</span>
+              </div>
+              <div class="location-tag">Hands-on Lab Training</div>
+              <ul class="task-list">
+                <li>Acquired hands-on experience in Windows Server installation, role management, and group policies.</li>
+                <li>Practiced core network configuration including Active Directory (AD DS), DNS, and DHCP inside virtualization environments.</li>
+                <li>Gained practical exposure to enterprise server administration, disk mapping, and storage configuration workflows.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TECHNICAL SKILLS SECTION -->
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-tag">// Core Competencies</div>
+          <h2 class="section-title">Technical Skills</h2>
+          <div class="section-line"></div>
+        </div>
+
+        <div class="skills-wrapper">
+          <!-- Skill Category: Networking -->
+          <div class="skills-category-card">
+            <h3 class="cat-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="cat-icon"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              Networking &amp; Infrastructure
+            </h3>
+            <div class="skill-meter-list">
+              <div class="skill-meter-item">
+                <div class="skill-meter-meta">
+                  <span class="meter-name">LAN/WAN &amp; Cloud Routing</span>
+                  <span class="meter-val">90%</span>
+                </div>
+                <div class="meter-bar-bg"><div class="meter-bar-fill" style="width: 90%"></div></div>
+              </div>
+              <div class="skill-meter-item">
+                <div class="skill-meter-meta">
+                  <span class="meter-name">TCP/IP, DNS, DHCP Protocols</span>
+                  <span class="meter-val">95%</span>
+                </div>
+                <div class="meter-bar-bg"><div class="meter-bar-fill" style="width: 95%"></div></div>
+              </div>
+              <div class="skill-meter-item">
+                <div class="skill-meter-meta">
+                  <span class="meter-name">Firewall &amp; IPS Policies (UTM)</span>
+                  <span class="meter-val">85%</span>
+                </div>
+                <div class="meter-bar-bg"><div class="meter-bar-fill" style="width: 85%"></div></div>
+              </div>
+              <div class="skill-meter-item">
+                <div class="skill-meter-meta">
+                  <span class="meter-name">VPN Gateway (IPSec/OpenVPN)</span>
+                  <span class="meter-val">80%</span>
+                </div>
+                <div class="meter-bar-bg"><div class="meter-bar-fill" style="width: 80%"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Skill Category: Server Administration -->
+          <div class="skills-category-card">
+            <h3 class="cat-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="cat-icon"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
+              Server &amp; Cloud Admin
+            </h3>
+            <div class="skill-meter-list">
+              <div class="skill-meter-item">
+                <div class="skill-meter-meta">
+                  <span class="meter-name">Windows Server (2012/2016/2019)</span>
+                  <span class="meter-val">90%</span>
+                </div>
+                <div class="meter-bar-bg"><div class="meter-bar-fill" style="width: 90%"></div></div>
+              </div>
+              <div class="skill-meter-item">
+                <div class="skill-meter-meta">
+                  <span class="meter-name">Linux Server Administration (RHCE)</span>
+                  <span class="meter-val">85%</span>
+                </div>
+                <div class="meter-bar-bg"><div class="meter-bar-fill" style="width: 85%"></div></div>
+              </div>
+              <div class="skill-meter-item">
+                <div class="skill-meter-meta">
+                  <span class="meter-name">VMware ESXi &amp; Virtualization</span>
+                  <span class="meter-val">80%</span>
+                </div>
+                <div class="meter-bar-bg"><div class="meter-bar-fill" style="width: 80%"></div></div>
+              </div>
+              <div class="skill-meter-item">
+                <div class="skill-meter-meta">
+                  <span class="meter-name">Email Admin (Zoho/Gmail/MS)</span>
+                  <span class="meter-val">85%</span>
+                </div>
+                <div class="meter-bar-bg"><div class="meter-bar-fill" style="width: 85%"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Skill tags -->
+        <div class="skills-tags-container">
+          <h4 class="tags-section-title">Familiar Tools &amp; Ecosystem</h4>
+          <div class="skills-tags-list">
+            <span>Active Directory</span>
+            <span>Group Policy (GPO)</span>
+            <span>IDS/IPS</span>
+            <span>Surveillance (CCTV)</span>
+            <span>CompTIA A+ Hardware</span>
+            <span>Network Security</span>
+            <span>Data Encryption</span>
+            <span>System Backups</span>
+            <span>Shell Scripting</span>
+            <span>Remote Support</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OTHER CERTIFICATIONS SECTION -->
+    <section id="certs" class="section">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-tag">// Verified Competency</div>
+          <h2 class="section-title">Certifications</h2>
+          <div class="section-line"></div>
+        </div>
+
+        <div class="certs-grid-layout">
+          <!-- Cert 1 -->
+          <div class="cert-item-card">
+            <div class="cert-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="cert-icon-svg">
+                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                <polyline points="2 17 12 22 22 17"></polyline>
+                <polyline points="2 12 12 17 22 12"></polyline>
+              </svg>
+            </div>
+            <div class="cert-info">
+              <span class="cert-authority">Cisco Systems</span>
+              <h3 class="cert-display-name">CCNA</h3>
+              <p class="cert-description">Cisco Certified Network Associate (Verification of Core Networking, Routing, and Switching Expertise)</p>
+              <div class="cert-footer">
+                <span class="cert-timeline">March 2024</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cert 2 -->
+          <div class="cert-item-card">
+            <div class="cert-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="cert-icon-svg">
+                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                <polyline points="2 17 12 22 22 17"></polyline>
+                <polyline points="2 12 12 17 22 12"></polyline>
+              </svg>
+            </div>
+            <div class="cert-info">
+              <span class="cert-authority">Red Hat</span>
+              <h3 class="cert-display-name">RHCE</h3>
+              <p class="cert-description">Red Hat Certified Engineer (Enterprise Linux Automation, Administration, and Deployment Scripts)</p>
+              <div class="cert-footer">
+                <span class="cert-timeline">March 2024</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cert 3 -->
+          <div class="cert-item-card">
+            <div class="cert-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="cert-icon-svg">
+                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                <polyline points="2 17 12 22 22 17"></polyline>
+                <polyline points="2 12 12 17 22 12"></polyline>
+              </svg>
+            </div>
+            <div class="cert-info">
+              <span class="cert-authority">IBM SkillsBuild</span>
+              <h3 class="cert-display-name">Explore Emerging Tech</h3>
+              <p class="cert-description">Foundational mastery of emerging tech sectors including Cloud computing, AI, cybersecurity, and IoT solutions.</p>
+              <div class="cert-footer">
+                <span class="cert-timeline">September 2025</span>
+                <br>
+                <a href="https://www.credly.com/badges/9de17e23-377f-4c00-b176-f06fd9773a1d" target="_blank" class="cert-verify-link">
+                  Verify Badge
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cert 4 -->
+          <div class="cert-item-card">
+            <div class="cert-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="cert-icon-svg">
+                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                <polyline points="2 17 12 22 22 17"></polyline>
+                <polyline points="2 12 12 17 22 12"></polyline>
+              </svg>
+            </div>
+            <div class="cert-info">
+              <span class="cert-authority">The Linux Foundation</span>
+              <h3 class="cert-display-name">LFS101: Intro to Linux</h3>
+              <p class="cert-description">In-depth training on standard Linux filesystems, command-line operations, scripting, and enterprise system configurations.</p>
+              <div class="cert-footer">
+                <span class="cert-timeline">August 2025</span>
+                <br>
+                <a href="https://www.credly.com/badges/92b7883a-0318-4028-a3a1-f6dc3c3f32ac" target="_blank" class="cert-verify-link">
+                  Verify Badge
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cert 5 -->
+          <div class="cert-item-card">
+            <div class="cert-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="cert-icon-svg">
+                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                <polyline points="2 17 12 22 22 17"></polyline>
+                <polyline points="2 12 12 17 22 12"></polyline>
+              </svg>
+            </div>
+            <div class="cert-info">
+              <span class="cert-authority">IBM SkillsBuild</span>
+              <h3 class="cert-display-name">Cloud Computing Fundamentals</h3>
+              <p class="cert-description">Validation of cloud virtualization architectures, deployment models, cloud security frameworks, and storage systems.</p>
+              <div class="cert-footer">
+                <span class="cert-timeline">September 2025</span>
+                <br>
+                <a href="https://www.credly.com/badges/9b9178af-dfb5-4900-a879-2e0e2e878d45" target="_blank" class="cert-verify-link">
+                  Verify Badge
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION SECTION -->
+    <section id="education" class="section">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-tag">// Academic Foundation</div>
+          <h2 class="section-title">Education</h2>
+          <div class="section-line"></div>
+        </div>
+
+        <div class="education-grid">
+          <!-- Card 1 -->
+          <div class="edu-item-card">
+            <div class="edu-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"/></svg>
+            </div>
+            <span class="edu-period">July 2025 – Present</span>
+            <h3 class="edu-title">B.Tech in Information Technology</h3>
+            <p class="edu-school">Cochin University College of Engineering Kuttanadu</p>
+          </div>
+
+          <!-- Card 1.5 (Network Engineering) -->
+          <div class="edu-item-card">
+            <div class="edu-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"/></svg>
+            </div>
+            <span class="edu-period">December 2023 – March 2024</span>
+            <h3 class="edu-title">Network Engineering (CCNA, RHCE, A+, N+)</h3>
+            <p class="edu-school">Synefo Solutions</p>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="edu-item-card">
+            <div class="edu-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"/></svg>
+            </div>
+            <span class="edu-period">2020 – 2023</span>
+            <h3 class="edu-title">Diploma in Computer Engineering</h3>
+            <p class="edu-school">Sree Rama Gov Polytechnic College, Thriprayar</p>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="edu-item-card">
+            <div class="edu-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"/></svg>
+            </div>
+            <span class="edu-period">2020</span>
+            <h3 class="edu-title">Senior Secondary Education</h3>
+            <p class="edu-school">St. Antony's H S Moorkanad</p>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="edu-item-card">
+            <div class="edu-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"/></svg>
+            </div>
+            <span class="edu-period">2018</span>
+            <h3 class="edu-title">Secondary Education</h3>
+            <p class="edu-school">St. Mary's H S S Irinjalakuda</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="section">
+      <div class="container contact-grid-layout">
+        <div class="contact-details">
+          <div class="section-tag">// Connection Request</div>
+          <h2 class="section-title">Let's Connect</h2>
+          <p class="contact-pitch">
+            Motivated system administrator open to roles in IT infrastructure, cloud engineering, virtual environment administration, and network operations. Drop a line to establish contact.
+          </p>
+
+          <div class="contact-links-list">
+            <div class="contact-link-item">
+              <div class="contact-icon-wrapper">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+              </div>
+              <div class="contact-link-text">
+                <span class="contact-label">Email</span>
+                <a href="mailto:joswincd2003@gmail.com" class="contact-val">joswincd2003@gmail.com</a>
+              </div>
+            </div>
+
+            <div class="contact-link-item">
+              <div class="contact-icon-wrapper">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+              </div>
+              <div class="contact-link-text">
+                <span class="contact-label">Phone</span>
+                <a href="tel:+919746007692" class="contact-val">+91 9746 007 692</a>
+              </div>
+            </div>
+
+            <div class="contact-link-item">
+              <div class="contact-icon-wrapper">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+              </div>
+              <div class="contact-link-text">
+                <span class="contact-label">LinkedIn</span>
+                <a href="https://www.linkedin.com/in/joswin-c-d" target="_blank" class="contact-val">linkedin.com/in/joswin-c-d</a>
+              </div>
+            </div>
+
+            <div class="contact-link-item">
+              <div class="contact-icon-wrapper">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+              </div>
+              <div class="contact-link-text">
+                <span class="contact-label">GitHub</span>
+                <a href="https://github.com/Joswin2003" target="_blank" class="contact-val">github.com/Joswin2003</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact Form Card -->
+        <div class="contact-form-container">
+          <form class="contact-form" id="portfolio-contact-form">
+            <div class="form-header">
+              <span class="form-title">ENCRYPTED MESSAGE DISPATCH</span>
+              <span class="form-sec">SECURE // SSL</span>
+            </div>
+            
+            <div class="form-group">
+              <label for="form-name">Sender Name</label>
+              <input type="text" id="form-name" required placeholder="John Doe">
+            </div>
+
+            <div class="form-group">
+              <label for="form-email">Sender Email</label>
+              <input type="email" id="form-email" required placeholder="john@domain.com">
+            </div>
+
+            <div class="form-group">
+              <label for="form-subject">Subject</label>
+              <input type="text" id="form-subject" required placeholder="Infrastructure / Job Opportunity">
+            </div>
+
+            <div class="form-group">
+              <label for="form-message">Payload (Message)</label>
+              <textarea id="form-message" required rows="4" placeholder="Describe the connection payload..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">
+              <span class="btn-text">Transmit Packet</span>
+              <span class="btn-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+              </span>
+            </button>
+            <div id="form-feedback" class="form-feedback text-success"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-content">
+      <p class="copyright">&copy; <span id="current-year">2026</span> JOSWIN C D. All Rights Reserved.</p>
+      <p class="footer-meta">Node: <span class="status-dot"></span> online // Cloud System Admin Portfolio</p>
+    </div>
+  </footer>
+
+  <script>
+    // Wait until the DOM is fully loaded
+    document.addEventListener('DOMContentLoaded', () => {
+      // Remove loading class from body
+      document.body.classList.remove('loading');
+
+      // Set current year in footer
+      const yearSpan = document.getElementById('current-year');
+      if (yearSpan) {
+        yearSpan.textContent = new Date().getFullYear();
+      }
+
+      // --- CUSTOM CURSOR ---
+      const cursor = document.querySelector('.custom-cursor');
+      const cursorDot = document.querySelector('.custom-cursor-dot');
+      
+      if (cursor && cursorDot) {
+        document.addEventListener('mousemove', (e) => {
+          cursor.style.left = e.clientX + 'px';
+          cursor.style.top = e.clientY + 'px';
+          
+          cursorDot.style.left = e.clientX + 'px';
+          cursorDot.style.top = e.clientY + 'px';
+        });
+
+        // Hover effect on links and buttons
+        const interactiveElements = document.querySelectorAll('a, button, .tech-header, input, textarea, [data-tilt]');
+        interactiveElements.forEach((el) => {
+          el.addEventListener('mouseenter', () => {
+            cursor.style.width = '35px';
+            cursor.style.height = '35px';
+            cursor.style.borderColor = 'var(--accent-green)';
+            cursor.style.backgroundColor = 'rgba(16, 185, 129, 0.05)';
+          });
+          el.addEventListener('mouseleave', () => {
+            cursor.style.width = 'var(--cursor-size)';
+            cursor.style.height = 'var(--cursor-size)';
+            cursor.style.borderColor = 'var(--accent-cyan)';
+            cursor.style.backgroundColor = 'transparent';
+          });
+        });
+      }
+
+      // --- MOBILE NAVIGATION ---
+      const mobileToggle = document.querySelector('.mobile-nav-toggle');
+      const mobileNav = document.querySelector('.mobile-nav-overlay');
+      const mobileLinks = document.querySelectorAll('.mobile-link');
+
+      if (mobileToggle && mobileNav) {
+        mobileToggle.addEventListener('click', () => {
+          mobileToggle.classList.toggle('open');
+          mobileNav.classList.toggle('open');
+          document.body.classList.toggle('overflow-hidden');
+        });
+
+        mobileLinks.forEach(link => {
+          link.addEventListener('click', () => {
+            mobileToggle.classList.remove('open');
+            mobileNav.classList.remove('open');
+            document.body.classList.remove('overflow-hidden');
+          });
+        });
+      }
+
+      // --- HEADER SCROLL EFFECT ---
+      const header = document.querySelector('header');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 50) {
+          header.classList.add('scrolled');
+        } else {
+          header.classList.remove('scrolled');
+        }
+      });
+
+      // --- ACTIVE NAV LINK HIGHIGHTING ---
+      const sections = document.querySelectorAll('section');
+      const navLinks = document.querySelectorAll('.nav-link');
+
+      window.addEventListener('scroll', () => {
+        let current = '';
+        sections.forEach(section => {
+          const sectionTop = section.offsetTop;
+          const sectionHeight = section.clientHeight;
+          if (window.scrollY >= (sectionTop - 150)) {
+            current = section.getAttribute('id');
+          }
+        });
+
+        navLinks.forEach(link => {
+          link.classList.remove('active');
+          if (link.getAttribute('href') === `#${current}`) {
+            link.classList.add('active');
+          }
+        });
+      });
+
+      // --- PING SIMULATOR ---
+      const pingText = document.getElementById('ping-time');
+      const rlLatency = document.getElementById('remotelink-latency');
+
+      function updatePing() {
+        if (pingText) {
+          const randomPing = Math.floor(Math.random() * 8) + 8; // 8 - 15ms
+          pingText.textContent = randomPing;
+        }
+        if (rlLatency) {
+          const randomPingRl = Math.floor(Math.random() * 12) + 10; // 10 - 21ms
+          rlLatency.textContent = `Active: ${randomPingRl}ms`;
+        }
+      }
+      setInterval(updatePing, 2500);
+      updatePing();
+
+      // --- INTERACTIVE TERMINAL CONSOLE ---
+      const terminalInput = document.getElementById('terminal-input');
+      const consoleOutput = document.getElementById('console-output');
+      const promptLine = document.getElementById('interactive-prompt-line');
+
+      if (terminalInput && consoleOutput) {
+        // Focus terminal input when clicking inside the console
+        consoleOutput.addEventListener('click', () => {
+          terminalInput.focus();
+        });
+
+        terminalInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            const command = terminalInput.value.trim();
+            if (command) {
+              executeCommand(command);
+            }
+            terminalInput.value = '';
+          }
+        });
+
+        function printLine(text, className = '') {
+          const line = document.createElement('div');
+          line.className = `console-line ${className}`;
+          line.innerHTML = text;
+          consoleOutput.insertBefore(line, promptLine);
+          consoleOutput.scrollTop = consoleOutput.scrollHeight;
+        }
+
+        function executeCommand(cmd) {
+          // Print command echo
+          printLine(`<span class="prompt">guest@joswin-node:~$</span> ${cmd}`);
+
+          const cleanCmd = cmd.toLowerCase().trim();
+          const parts = cleanCmd.split(' ');
+          const baseCmd = parts[0];
+
+          switch(baseCmd) {
+            case 'help':
+              printLine('Available commands:');
+              printLine('  <span class="text-cyan">neofetch</span> - Show system details');
+              printLine('  <span class="text-cyan">skills</span>   - List technical core skills');
+              printLine('  <span class="text-cyan">certs</span>    - List professional credentials');
+              printLine('  <span class="text-cyan">projects</span> - View developed software deployments');
+              printLine('  <span class="text-cyan">ping</span>     - Run latency check to cloud nodes');
+              printLine('  <span class="text-cyan">contact</span>  - View network endpoints & email');
+              printLine('  <span class="text-cyan">about</span>    - Display role description');
+              printLine('  <span class="text-cyan">clear</span>    - Flush terminal console buffer');
+              break;
+            case 'neofetch':
+              const neofetchHTML = `
+<div class="neofetch-output">
+  <pre class="ascii-art">
+   _   ___  _____      _____ _  _ 
+  | | / _ \\/ __\\ \\    / /_ _| \\| |
+_ | || (_) \\__ \\\\ \\/\\/ / | || .\` |
+\\___/ \___/|___/ \_/\_/ |___|_|\\_|
+  </pre>
+  <div class="neofetch-info">
+    <div class="info-row"><span class="info-key">OS</span>: Enterprise Linux / Cloud OS</div>
+    <div class="info-row"><span class="info-key">Host</span>: joswincd.dev</div>
+    <div class="info-row"><span class="info-key">Kernel</span>: Custom-JS-Engine-v1.0</div>
+    <div class="info-row"><span class="info-key">Uptime</span>: 22 years (Est. 2003)</div>
+    <div class="info-row"><span class="info-key">Shell</span>: bash (interactive)</div>
+    <div class="info-row"><span class="info-key">Role</span>: Cloud SysAdmin & Net Engineer</div>
+    <div class="info-row"><span class="info-key">Location</span>: Kerala, India</div>
+    <div class="info-row"><span class="info-key">Contact</span>: joswincd2003@gmail.com</div>
+  </div>
+</div>`;
+              const fetchDiv = document.createElement('div');
+              fetchDiv.innerHTML = neofetchHTML;
+              consoleOutput.insertBefore(fetchDiv, promptLine);
+              consoleOutput.scrollTop = consoleOutput.scrollHeight;
+              break;
+            case 'skills':
+              printLine('Core Engineering Skills:', 'text-success');
+              printLine('  - [Networking] Routing & Switching (CCNA), LAN/WAN Architecture, TCP/IP Suite');
+              printLine('  - [Cloud Admin] Microsoft Azure cloud models (IaaS, PaaS, SaaS)');
+              printLine('  - [Server Admin] Windows Server Roles, Linux Administration (RHCE), VMware ESXi');
+              printLine('  - [Infrastructure] DNS, DHCP configuration, UTM Firewalls (Rules/VPN gateways), CCTV');
+              break;
+            case 'certs':
+              printLine('Professional Certifications & Badges:', 'text-amber');
+              printLine('  - <span class="text-success">[CCNA]</span> Cisco Certified Network Associate (March 2024)');
+              printLine('  - <span class="text-success">[RHCE]</span> Red Hat Certified Engineer (March 2024)');
+              printLine('  - <span class="text-success">[MS-Learn]</span> Cloud Computing Core Achievement');
+              break;
+            case 'projects':
+              printLine('Active Software Deployments:', 'text-cyan');
+              printLine('  - <span class="text-success">NetWatch</span>: Multi-device scanner & live system metrics dashboard.');
+              printLine('  - <span class="text-success">RemoteLink</span>: Low-latency cross-platform remote desktop server.');
+              break;
+            case 'about':
+              printLine('About Joswin:', 'text-cyan');
+              printLine('  Cloud Systems Administrator and Infrastructure Engineer with a B.Tech in IT.');
+              printLine('  Deeply focused on optimizing server performance, configuring firewall systems,');
+              printLine('  troubleshooting network bottlenecks, and designing automated virtualization servers.');
+              break;
+            case 'contact':
+              printLine('Direct Connection Endpoints:');
+              printLine('  Email:   <a href="mailto:joswincd2003@gmail.com" class="text-success">joswincd2003@gmail.com</a>');
+              printLine('  Phone:   <span class="text-success">+91 9746 007 692</span>');
+              printLine('  GitHub:  <a href="https://github.com/Joswin2003" target="_blank" class="text-success">github.com/Joswin2003</a>');
+              printLine('  LinkedIn:<a href="https://www.linkedin.com/in/joswin-c-d" target="_blank" class="text-success">linkedin.com/in/joswin-c-d</a>');
+              break;
+            case 'ping':
+              printLine('PING 8.8.8.8 (8.8.8.8) 56(84) bytes of data.');
+              let pingCount = 0;
+              const pingInterval = setInterval(() => {
+                if (pingCount < 4) {
+                  const ms = (Math.random() * 5 + 10).toFixed(1);
+                  printLine(`64 bytes from 8.8.8.8: icmp_seq=${pingCount+1} ttl=118 time=${ms} ms`);
+                  pingCount++;
+                } else {
+                  clearInterval(pingInterval);
+                  printLine('--- 8.8.8.8 ping statistics ---');
+                  printLine('4 packets transmitted, 4 received, 0% packet loss, time 3004ms');
+                  printLine('rtt min/avg/max/mdev = 10.1/12.4/15.2/1.8 ms');
+                }
+              }, 350);
+              break;
+            case 'clear':
+              // Remove all lines except the prompt
+              const lines = consoleOutput.querySelectorAll('.console-line');
+              lines.forEach(line => {
+                if (line.id !== 'interactive-prompt-line') {
+                  line.remove();
+                }
+              });
+              const fetches = consoleOutput.querySelectorAll('.neofetch-output');
+              fetches.forEach(f => f.remove());
+              break;
+            case 'sudo':
+              printLine('guest is not in the sudoers file. This incident will be reported to root.', 'text-amber');
+              break;
+            default:
+              printLine(`bash: command not found: ${parts[0]}. Type 'help' for support.`, 'text-amber');
+          }
+        }
+      }
+
+      // --- SKILLS METERS ANIMATION ON SCROLL ---
+      const skillFills = document.querySelectorAll('.meter-bar-fill');
+      if (skillFills.length > 0) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.style.transform = 'scaleX(1)';
+            }
+          });
+        }, { threshold: 0.1 });
+
+        skillFills.forEach(fill => observer.observe(fill));
+      }
+
+      // --- PARTICLE BACKGROUND CANVAS ---
+      const canvas = document.getElementById('particle-canvas');
+      if (canvas) {
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        const maxParticles = 60;
+        
+        function resizeCanvas() {
+          canvas.width = window.innerWidth;
+          canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Particle {
+          constructor() {
+            this.reset();
+          }
+
+          reset() {
+            this.x = Math.random() * canvas.width;
+            this.y = Math.random() * canvas.height;
+            this.size = Math.random() * 2 + 1;
+            this.speedX = Math.random() * 0.4 - 0.2;
+            this.speedY = Math.random() * 0.4 - 0.2;
+            this.alpha = Math.random() * 0.5 + 0.1;
+          }
+
+          update() {
+            this.x += this.speedX;
+            this.y += this.speedY;
+
+            if (this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) {
+              this.reset();
+            }
+          }
+
+          draw() {
+            ctx.save();
+            ctx.globalAlpha = this.alpha;
+            ctx.fillStyle = '#06b6d4';
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+        }
+
+        for (let i = 0; i < maxParticles; i++) {
+          particles.push(new Particle());
+        }
+
+        function animateParticles() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          
+          // Draw connecting lines
+          for (let i = 0; i < particles.length; i++) {
+            particles[i].update();
+            particles[i].draw();
+
+            for (let j = i + 1; j < particles.length; j++) {
+              const dx = particles[i].x - particles[j].x;
+              const dy = particles[i].y - particles[j].y;
+              const distance = Math.sqrt(dx * dx + dy * dy);
+
+              if (distance < 120) {
+                ctx.save();
+                ctx.globalAlpha = (1 - (distance / 120)) * 0.15;
+                ctx.strokeStyle = '#06b6d4';
+                ctx.lineWidth = 0.5;
+                ctx.beginPath();
+                ctx.moveTo(particles[i].x, particles[i].y);
+                ctx.lineTo(particles[j].x, particles[j].y);
+                ctx.stroke();
+                ctx.restore();
+              }
+            }
+          }
+          requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+      }
+
+      // --- NETWATCH SCANNING GRAPH SIMULATION ---
+      const netwatchCanvas = document.getElementById('netwatch-canvas');
+      if (netwatchCanvas) {
+        const ctx = netwatchCanvas.getContext('2d');
+        let points = [];
+        const maxPoints = 50;
+        
+        function resizeNetwatch() {
+          netwatchCanvas.width = netwatchCanvas.clientWidth;
+          netwatchCanvas.height = netwatchCanvas.clientHeight;
+          
+          points = [];
+          for(let i = 0; i < maxPoints; i++) {
+            points.push(netwatchCanvas.height / 2);
+          }
+        }
+        
+        window.addEventListener('resize', resizeNetwatch);
+        resizeNetwatch();
+
+        let scanLineX = 0;
+
+        function animateNetwatch() {
+          if (!netwatchCanvas.width) return;
+          ctx.fillStyle = '#040814';
+          ctx.fillRect(0, 0, netwatchCanvas.width, netwatchCanvas.height);
+          
+          points.shift();
+          
+          let targetVal = netwatchCanvas.height / 2;
+          if (Math.random() < 0.12) {
+            targetVal = Math.random() * (netwatchCanvas.height - 20) + 10;
+          } else {
+            const prev = points[points.length - 1] || targetVal;
+            targetVal = prev + (targetVal - prev) * 0.2 + (Math.random() * 4 - 2);
+          }
+          points.push(targetVal);
+
+          ctx.strokeStyle = 'rgba(6, 182, 212, 0.05)';
+          ctx.lineWidth = 1;
+          for (let y = 20; y < netwatchCanvas.height; y += 20) {
+            ctx.beginPath();
+            ctx.moveTo(0, y);
+            ctx.lineTo(netwatchCanvas.width, y);
+            ctx.stroke();
+          }
+
+          ctx.strokeStyle = '#06b6d4';
+          ctx.shadowColor = '#06b6d4';
+          ctx.shadowBlur = 4;
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          
+          const sliceWidth = netwatchCanvas.width / maxPoints;
+          ctx.moveTo(0, points[0]);
+          
+          for(let i = 1; i < maxPoints; i++) {
+            ctx.lineTo(i * sliceWidth, points[i]);
+          }
+          ctx.stroke();
+          ctx.shadowBlur = 0;
+
+          scanLineX = (scanLineX + 2) % netwatchCanvas.width;
+          ctx.fillStyle = 'rgba(16, 185, 129, 0.2)';
+          ctx.fillRect(scanLineX, 0, 2, netwatchCanvas.height);
+
+          setTimeout(() => {
+            requestAnimationFrame(animateNetwatch);
+          }, 70);
+        }
+        animateNetwatch();
+      }
+
+      // --- CONTACT FORM TRANSMISSION ---
+      const contactForm = document.getElementById('portfolio-contact-form');
+      const formFeedback = document.getElementById('form-feedback');
+
+      if (contactForm && formFeedback) {
+        contactForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          
+          const submitBtn = contactForm.querySelector('button[type="submit"]');
+          const originalText = submitBtn.innerHTML;
+          
+          submitBtn.disabled = true;
+          submitBtn.innerHTML = '<span class="btn-text">Transmitting Packet...</span>';
+          formFeedback.textContent = '';
+          
+          setTimeout(() => {
+            submitBtn.innerHTML = '<span class="btn-text">Packet Dispatched!</span>';
+            formFeedback.className = 'form-feedback text-success';
+            formFeedback.textContent = '// SUCCESS: Encrypted packet successfully routed to Joswin Node.';
+            
+            contactForm.reset();
+            
+            setTimeout(() => {
+              submitBtn.disabled = false;
+              submitBtn.innerHTML = originalText;
+            }, 3000);
+          }, 1800);
+        });
+      }
+    });
+  </script>
+</body>
+</html>
