@@ -2,7 +2,7 @@
 
 Welcome to my  portfolio . This is an interactive, high-performance web experience showcasing my expertise as a **Cloud System Administrator**, **Infrastructure Engineer**, and **Network Administrator**.
 
-🔗 **Live Demo:** [https://Joswin2003.github.io/portfolio/](https://Joswin2003.github.io/portfolio/)
+🔗 **Live Demo:** [https://Joswin2003.github.io/portfolio/](https://joswin2003.github.io/Portfolio/)
 
 ---
 
