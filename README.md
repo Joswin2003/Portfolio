@@ -1,34 +1,50 @@
-🌐 SysAdmin & Cloud Infrastructure Portfolio
+# Portfolio — Joswin C D
 
-Welcome to my  portfolio . This is an interactive, high-performance web experience showcasing my expertise as a **Cloud System Administrator**, **Infrastructure Engineer**, and **Network Administrator**.
+My personal portfolio. I am a cloud system administrator in Thrissur, Kerala.
+I work on Windows Server, Linux, firewalls and monitoring.
 
-🔗 **Live Demo:** [https://Joswin2003.github.io/portfolio/](https://joswin2003.github.io/Portfolio/)
+**Live site:** https://joswin2003.github.io/Portfolio/
 
----
+## What is on the site
 
-## 🚀 Key Features
+- **Profile** — short summary, certificates and the roles I am looking for.
+- **Stack** — the tools I use at work, grouped by area.
+- **Log** — my work history from 2023 to today.
+- **Labs** — four home labs: Active Directory, pfSense with VLANs and IPsec,
+  Prometheus and Grafana, and a self-healing network.
+- **Projects** — eight builds with code or lab notes. SentinelShield has a live demo.
+- **Papers** — certificates and education.
+- **Contact** — email, phone, LinkedIn and GitHub.
 
-* **Interactive Terminal Console**: Built-in bash-like CLI terminal emulator allowing users to query neofetch, system stats, certifications, projects, and simulate network pings.
-* **Ambient Canvas Network Background**: Custom dynamic node-line particle animation visualizing active server nodes and network packet flows.
-* **Simulated Infrastructure Telemetry**: Real-time canvas scanning grids and connection indicators representing active server health monitoring.
-* **Responsive Cyberpunk Design**: Glassmorphic UI containers, high-contrast dark theme optimized for speed and readability across desktop and mobile screens.
-* **Verified Credentials Section**: Showcasing credentials from Red Hat, Cisco, IBM, Linux Foundation, and Microsoft Learn.
+## Files
 
----
+```
+index.html   all page content and structure
+styles.css   the whole theme, layout and motion rules
+script.js    clock, menu, smooth scroll, reveals, 3D tilt, lab carousel
+```
 
-## 🛠️ Technology Stack
+## How it is built
 
-* **Structure**: Semantic HTML5
-* **Styling**: Vanilla CSS3 (Custom Grid layouts, CSS Custom Properties, glassy backdrop-filter, responsive Media Queries)
-* **Logic & Animations**: Vanilla JavaScript (ES6+, HTML5 Canvas API, interactive DOM event listeners)
-* **Fonts**: Plus Jakarta Sans, JetBrains Mono, Oxanium (Google Fonts API)
+- Plain HTML, CSS and JavaScript. No build step and no framework.
+- Lenis for smooth scroll, GSAP and ScrollTrigger for the reveals and the
+  horizontal lab row. Both load from a CDN and the page still works without them.
+- Fonts: Instrument Serif, Inter Tight and IBM Plex Mono.
+- Small 3D effects use CSS transforms only. They turn off for visitors who ask
+  for less motion.
 
----
+## Run it locally
 
-## 📂 Repository Structure
+Open `index.html` in a browser, or start a small server:
 
-```directory/
-├── index.html        # Main HTML entry point & structured content
-├── styles.css        # Modular CSS stylesheet containing variables & layout styling
-├── script.js        # JavaScript logic (Terminal commands, Canvas background, Project pings)
-└── README.md         # Documentation & repository overview
+```
+python -m http.server 8000
+```
+
+Then open http://127.0.0.1:8000.
+
+## Contact
+
+- Email: joswincd2003@gmail.com
+- LinkedIn: https://www.linkedin.com/in/joswin-c-d/
+- GitHub: https://github.com/joswin2003
